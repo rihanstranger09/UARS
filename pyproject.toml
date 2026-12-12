@@ -1,0 +1,80 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "multilora-sim"
+version = "0.1.0"
+description = "Deterministic Multi-LoRA serving and uncertainty-aware scheduling simulator"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "UARS contributors" }]
+license = { file = "LICENSE" }
+dependencies = [
+  "pydantic>=2.7",
+  "pydantic-settings>=2.2",
+  "numpy>=1.26",
+  "pyyaml>=6.0",
+  "typer>=0.12",
+  "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2",
+  "pytest-asyncio>=0.23",
+  "pytest-cov>=5.0",
+  "mypy>=1.10",
+  "ruff>=0.6",
+  "hypothesis>=6.100",
+  "types-PyYAML",
+]
+viz = ["matplotlib>=3.9"]
+
+[project.scripts]
+multilora-sim = "multilora_sim.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/multilora_sim"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501", "B008"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+disallow_untyped_defs = true
+warn_return_any = true
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = ["matplotlib.*", "pytest.*", "hypothesis.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--strict-markers -ra"
+
+[tool.coverage.run]
+branch = true
+source = ["multilora_sim"]
+relative_files = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 90

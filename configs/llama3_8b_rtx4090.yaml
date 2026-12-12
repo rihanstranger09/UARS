@@ -1,0 +1,21 @@
+seed: 42
+request_count: 1000
+scenario: steady_uniform
+policy: UARS
+model_id: llama-3-8b
+hardware_profile: rtx4090-24gb
+max_batch_size: 32
+max_active_requests: 32
+max_prefill_chunk_tokens: 256
+page_size_tokens: 16
+adapter_rank: 16
+base_model_revision: llama-3-8b-fp16-v1
+hardware_parameters:
+  total_vram_gib: {value: 24.0, provenance: analytical, source: "NVIDIA RTX 4090 product specification"}
+  gpu_memory_utilization: {value: 0.9, provenance: analytical, source: "Configured usable-memory fraction"}
+  base_weights_gib: {value: 15.2, provenance: analytical, source: "FP16/BF16 model weight reservation"}
+  hbm_bandwidth_gib_s: {value: 1008.0, provenance: theoretical_floor, source: "NVIDIA peak memory bandwidth specification"}
+  pcie_bandwidth_bytes_per_ms: {value: 64000000.0, provenance: theoretical_floor, source: "PCIe one-direction 64 GB/s floor, decimal bytes"}
+  empirical_host_fetch_reference_bytes: {value: 200000000.0, provenance: empirical_range, source: "Approximate adapter transfer reference size, decimal bytes"}
+  empirical_host_fetch_reference_ms: {value: 20.0, provenance: empirical_range, source: "Representative midpoint of 10-40 ms end-to-end host fetch range"}
+  cold_storage_latency_ms: {value: 100.0, provenance: empirical_range, source: "Configurable asynchronous object-storage or disk range 100-500 ms"}
