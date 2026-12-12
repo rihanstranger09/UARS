@@ -1,0 +1,197 @@
+{
+  "project": "multilora-sim",
+  "features": [
+    {
+      "id": "W1-01",
+      "week": 1,
+      "phase": "foundation",
+      "description": "Single pyproject packaging configuration, src layout, runtime/dev/viz extras, lint/type/test settings",
+      "verification_cmd": "python -m pip install -e .[dev]",
+      "status": "passing"
+    },
+    {
+      "id": "W1-02",
+      "week": 1,
+      "phase": "foundation",
+      "description": "Cross-platform bootstrap and environment checker",
+      "verification_cmd": "python scripts/init_env.py --check",
+      "status": "passing"
+    },
+    {
+      "id": "W1-03",
+      "week": 1,
+      "phase": "foundation",
+      "description": "Typed enums, domain exceptions, contextual logging, and Pydantic simulation config",
+      "verification_cmd": "pytest tests/unit/test_config.py",
+      "status": "passing"
+    },
+    {
+      "id": "W1-04",
+      "week": 1,
+      "phase": "foundation",
+      "description": "Exact architecture memory and GPU pool calculations with provenance",
+      "verification_cmd": "pytest tests/unit/test_hardware.py",
+      "status": "passing"
+    },
+    {
+      "id": "W1-05",
+      "week": 1,
+      "phase": "foundation",
+      "description": "Slotted lifecycle models and report DTOs",
+      "verification_cmd": "pytest tests/unit/test_models.py",
+      "status": "passing"
+    },
+    {
+      "id": "W1-06",
+      "week": 1,
+      "phase": "foundation",
+      "description": "Deterministic synthetic workloads and bounded async trace loader",
+      "verification_cmd": "pytest tests/unit/test_sources.py",
+      "status": "passing"
+    },
+    {
+      "id": "W1-07",
+      "week": 1,
+      "phase": "foundation",
+      "description": "MLLP-inspired five-quantile length predictor",
+      "verification_cmd": "pytest tests/unit/test_predictor.py",
+      "status": "passing"
+    },
+    {
+      "id": "W2-01",
+      "week": 2,
+      "phase": "infrastructure",
+      "description": "Shared unified HBM page pool and conservation invariant",
+      "verification_cmd": "pytest tests/unit/test_memory.py",
+      "status": "passing"
+    },
+    {
+      "id": "W2-02",
+      "week": 2,
+      "phase": "infrastructure",
+      "description": "Composite prefix-cache tenant and revision isolation",
+      "verification_cmd": "pytest tests/unit/test_memory.py",
+      "status": "passing"
+    },
+    {
+      "id": "W2-03",
+      "week": 2,
+      "phase": "infrastructure",
+      "description": "Three-tier adapter cache, eviction, and transfer latency profiles",
+      "verification_cmd": "pytest tests/unit/test_latency.py",
+      "status": "passing"
+    },
+    {
+      "id": "W2-04",
+      "week": 2,
+      "phase": "infrastructure",
+      "description": "Chunked prefill, continuous batching, and SGMV diversity latency model",
+      "verification_cmd": "pytest tests/unit/test_engine.py",
+      "status": "passing"
+    },
+    {
+      "id": "W2-05",
+      "week": 2,
+      "phase": "infrastructure",
+      "description": "Online recompute versus CPU-offload recovery preserving generated tokens",
+      "verification_cmd": "pytest tests/unit/test_recovery.py",
+      "status": "passing"
+    },
+    {
+      "id": "W3-01",
+      "week": 3,
+      "phase": "research",
+      "description": "Exact rolling-window TVD/JSD detector and shift signals",
+      "verification_cmd": "pytest tests/unit/test_drift.py",
+      "status": "passing"
+    },
+    {
+      "id": "W3-02",
+      "week": 3,
+      "phase": "research",
+      "description": "FCFS, Adapter-First, VTC, and explicitly approximate MeSS schedulers",
+      "verification_cmd": "pytest tests/unit/test_schedulers.py",
+      "status": "passing"
+    },
+    {
+      "id": "W3-03",
+      "week": 3,
+      "phase": "research",
+      "description": "UARS urgency, aging, residency, memory, uncertainty, and drift adaptation anchors",
+      "verification_cmd": "pytest tests/unit/test_schedulers.py",
+      "status": "passing"
+    },
+    {
+      "id": "W3-04",
+      "week": 3,
+      "phase": "research",
+      "description": "Fairness and uncertainty-aware memory reservation evaluation",
+      "verification_cmd": "pytest tests/unit/test_metrics.py",
+      "status": "passing"
+    },
+    {
+      "id": "W4-01",
+      "week": 4,
+      "phase": "validation",
+      "description": "Async DI bot facade, deterministic cleanup, and public package API",
+      "verification_cmd": "pytest tests/integration/test_bot.py",
+      "status": "passing"
+    },
+    {
+      "id": "W4-02",
+      "week": 4,
+      "phase": "validation",
+      "description": "TTFT/ITL/throughput/SLO/fairness/memory/recovery metrics",
+      "verification_cmd": "pytest tests/unit/test_metrics.py",
+      "status": "passing"
+    },
+    {
+      "id": "W4-03",
+      "week": 4,
+      "phase": "validation",
+      "description": "Ablation and train-versus-unseen seed evaluation",
+      "verification_cmd": "pytest tests/integration/test_ablation.py",
+      "status": "passing"
+    },
+    {
+      "id": "W4-04",
+      "week": 4,
+      "phase": "validation",
+      "description": "CSV, JSONL, JSON, Markdown, and optional chart exports",
+      "verification_cmd": "pytest tests/unit/test_exporter.py",
+      "status": "passing"
+    },
+    {
+      "id": "W4-05",
+      "week": 4,
+      "phase": "validation",
+      "description": "Typer run, benchmark, ablate, config-validation, and report commands",
+      "verification_cmd": "multilora-sim --help",
+      "status": "passing"
+    },
+    {
+      "id": "W4-06",
+      "week": 4,
+      "phase": "validation",
+      "description": "Reference YAML presets and benchmark matrix with 25k/125k sizing",
+      "verification_cmd": "multilora-sim validate-config configs/benchmark_matrix.yaml",
+      "status": "passing"
+    },
+    {
+      "id": "W4-07",
+      "week": 4,
+      "phase": "validation",
+      "description": "CI workflow, researched benchmark outputs, and honest README results",
+      "verification_cmd": "pytest --cov=multilora_sim --cov-fail-under=90",
+      "status": "passing"
+    },
+    {
+      "id": "W4-08",
+      "week": 4,
+      "phase": "validation",
+      "description": "Default 25,000-request five-policy by five-scenario benchmark and RAM profile",
+      "verification_cmd": "multilora-sim benchmark --config configs/benchmark_matrix.yaml",
+      "status": "passing"
+    }
+  ]
+}

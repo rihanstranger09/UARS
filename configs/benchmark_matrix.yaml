@@ -1,0 +1,13 @@
+# Default: 5 policies x 5 scenarios x 1,000 requests = 25,000 simulated requests.
+# Scale to 125,000 with --requests-per-scenario 5000 after profiling.
+requests_per_scenario: 1000
+seed: 42
+policies: [FCFS, Adapter-First, VTC, MeSSApproxScheduler, UARS]
+scenarios: [steady_uniform, skewed_zipf, abrupt_shift, high_uncertainty_longtail, tight_vram_adversarial]
+hardware_profile: rtx4090-24gb
+model_id: llama-3-8b
+max_batch_size: 32
+hardware_parameters:
+  pcie_bandwidth_bytes_per_ms: {value: 64000000.0, provenance: theoretical_floor, source: "PCIe one-direction 64 GB/s floor, decimal bytes"}
+  empirical_host_fetch_reference_ms: {value: 20.0, provenance: empirical_range, source: "Representative midpoint of 10-40 ms end-to-end host-fetch range"}
+  cold_storage_latency_ms: {value: 100.0, provenance: empirical_range, source: "Asynchronous cold-storage transfer calibration within 100-500 ms"}
