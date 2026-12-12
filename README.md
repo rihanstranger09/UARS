@@ -207,7 +207,7 @@ token throughput, TTFT/TBT SLO attainment, inverse-slowdown Jain fairness, adapt
 hit rate, peak HBM use, PCIe swap bytes, prefix-cache hits, drift events, and recovery
 counts.
 
-## Recorded benchmark results
+## Discrete-Event Simulator Results
 
 Command:
 
@@ -288,6 +288,48 @@ These small synthetic runs do not establish a universally best configuration: fo
 example, disabling aging slightly lowered the mean per-scenario P95 here while lowering
 mean fairness. Inspect the per-scenario rows in `artifacts/ablation_results/ablation.md`
 when reproducing the run.
+
+## Real-GPU Pilot Validation (Tesla T4)
+
+![Real GPU Latency-Fairness Trade-Off](docs/results/real_gpu_t4_pilot/real_gpu_latency_vs_fairness_linkedin.png)
+
+**This is a separate evaluation from the discrete-event simulator results above.** The
+simulator section reports 25,000 policy-request executions using an analytical,
+pinned-RAM swap model; the results below were measured on a Google Colab Tesla T4 with
+`Qwen/Qwen2.5-1.5B-Instruct` in FP16 and eight rank-16 PEFT adapters. At most three
+adapters were GPU-resident. Peak VRAM was 3.23 GiB, and mean PEFT swap stall was 758.3 ms.
+
+The pilot results table below is transcribed directly from
+[`real_gpu_summary.csv`](docs/results/real_gpu_t4_pilot/real_gpu_summary.csv); values
+retain the CSV precision.
+
+| Scenario | Policy | P50 TTFT | P95 TTFT | Req/s | Jain Fairness | Hit Rate | Swaps | Mean Swap ms |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+| skewed_zipf | FCFS | 25709.220265474985 | 49435.47384131543 | 0.5494501607799716 | 0.9662762591230593 | 0.25 | 18 | 774.5722884999964 |
+| skewed_zipf | Adapter-First | 7254.7293306249685 | 49340.00774846886 | 0.6743083747371782 | 0.6394946688877112 | 0.7833333333333333 | 5 | 740.3234495999868 |
+| skewed_zipf | VTC | 23328.59811989067 | 56110.89051665412 | 0.5833736281481761 | 0.751410622386472 | 0.38333333333333336 | 14 | 777.2252234999704 |
+| skewed_zipf | UARS | 15279.376802903698 | 33181.50820820696 | 0.6524706401519069 | 0.982831800715009 | 0.31666666666666665 | 16 | 750.2054059999991 |
+| abrupt_shift | FCFS | 24549.83631562334 | 42870.64568761397 | 0.5912785592758218 | 0.867953834447058 | 0.21666666666666667 | 18 | 803.2911192222324 |
+| abrupt_shift | Adapter-First | 9217.60832713352 | 44455.69014587252 | 0.6386265916412073 | 0.7006560180340596 | 0.6333333333333333 | 8 | 700.4747231249837 |
+| abrupt_shift | VTC | 25554.761660267046 | 69984.45560965403 | 0.5532997502503396 | 0.6744339355595164 | 0.2 | 20 | 763.851222799974 |
+| abrupt_shift | UARS | 18639.828712986742 | 38428.187778281936 | 0.6031880277953278 | 0.7757147278658223 | 0.35 | 16 | 756.7976166250077 |
+
+### Pilot outcomes and limitations
+
+- On Zipf-skewed traffic, UARS achieved the lowest P95 TTFT (33,182 ms) and highest
+  Jain fairness (0.983).
+- After the abrupt popularity shift, UARS had the lowest P95 TTFT (38,428 ms), while
+  FCFS had higher Jain fairness (0.868 versus 0.776 for UARS).
+- This is a single-seed pilot (`seed=42`) with 60 requests per scenario. PEFT loading
+  from disk/CPU (about 758 ms per swap) is slower than pinned-RAM DMA in production
+  S-LoRA/vLLM deployments (about 10–40 ms), magnifying swap penalties on VTC. Treat
+  this as a real-GPU pilot, not a production-scale comparison.
+
+### Reproduce the pilot
+
+1. Open the [Tesla T4 Colab notebook](experiments/colab/ShiftGuard_Real_GPU_Colab_T4.ipynb).
+2. In Colab, select a Tesla T4 GPU runtime and connect.
+3. Run all notebook cells to reproduce the pilot and export its results.
 
 ## Quality checks
 
